@@ -1,0 +1,39 @@
+class Media {
+  final String titre;
+  Media(this.titre);
+
+  void afficherType() {
+    print('Ceci est un média générique.');
+  }
+}
+class Livre extends Media {
+  final String auteur;
+  Livre({required String titre, required this.auteur}) : super(titre);
+
+  @override
+  void afficherType() {
+    print('Ceci est un Livre : "$titre" par $auteur.');
+  }
+}
+
+class Film extends Media {
+  final int dureeMinutes;
+  Film({required String titre, required this.dureeMinutes}) : super(titre);
+
+  @override
+  void afficherType() {
+    print('Ceci est un Film : "$titre" (${dureeMinutes} min).');
+  }
+}
+
+void main() {
+  final List<Media> catalogue = [
+    Livre(titre: '1984', auteur: 'George Orwell'),
+    Livre(titre: 'L’étranger', auteur: 'Albert Camus'),
+    Film(titre: 'Inception', dureeMinutes: 148),
+  ];
+
+  for (final m in catalogue) {
+    m.afficherType(); 
+  }
+}

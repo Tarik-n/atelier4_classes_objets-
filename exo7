@@ -1,0 +1,16 @@
+class Tache {
+  String description;
+  static int nombreTotal = 0;
+
+  Tache(this.description) {
+    nombreTotal++; 
+  }
+}
+
+void main() {
+  final t1 = Tache('Installer SDK');
+  final t2 = Tache('Configurer Git');
+  final t3 = Tache('Pousser sur GitHub');
+
+  print('Nombre total de tâches créées : ${Tache.nombreTotal}');
+}

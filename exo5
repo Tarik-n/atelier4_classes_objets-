@@ -1,0 +1,35 @@
+import 'dart:math' show pi;
+
+abstract class Forme {
+  double calculerAire(); 
+
+  void afficherMessage() {
+    print('Calcul de l\'aire...');
+  }
+}
+
+class Cercle extends Forme {
+  final double rayon;
+  Cercle(this.rayon);
+
+  @override
+  double calculerAire() => pi * rayon * rayon;
+}
+
+class Rectangle extends Forme {
+  final double longueur;
+  final double largeur;
+  Rectangle(this.longueur, this.largeur);
+
+  @override
+  double calculerAire() => longueur * largeur;
+}
+
+void main() {
+  final formes = <Forme>[Cercle(3), Rectangle(4, 2.5)];
+
+  for (final f in formes) {
+    f.afficherMessage();
+    print('Aire: ${f.calculerAire().toStringAsFixed(2)}');
+  }
+}
